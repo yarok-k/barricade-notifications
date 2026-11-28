@@ -206,6 +206,7 @@ fn create_notification_window(
     gtk_layer_shell::init_for_window(&win);
     gtk_layer_shell::set_monitor(&win, monitor);
     gtk_layer_shell::set_layer(&win, gtk_layer_shell::Layer::Overlay);
+    gtk_layer_shell::set_margin(&win, gtk_layer_shell::Edge::Top, 10);
     gtk_layer_shell::set_anchor(&win, gtk_layer_shell::Edge::Top, true);
 
     let _ui = UiNotification::new(&win, app, note);
