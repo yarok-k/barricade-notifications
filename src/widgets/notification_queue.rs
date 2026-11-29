@@ -135,6 +135,7 @@ impl NotificationManager {
 
         self.seen_ids.insert(id);
         self.container.pack_start(&note.container, false, false, 0);
+        self.container.set_width_request(150);
         self.container.show_all();
         self.items.push(note);
         Ok(())
