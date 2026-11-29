@@ -1,5 +1,5 @@
 use gtk::prelude::*;
-use crate::{lib::widget::WidgetTrait, widgets::calendar};
+use barricade_sdk::widget_manage::widget::WidgetTrait;
 use anyhow::{Result,Error};
 pub struct Calendar{
     pub container: gtk::Box,
@@ -13,7 +13,7 @@ impl WidgetTrait for Calendar{
         calendar.style_context().add_class("barricade_calendar");
         container.pack_start(&calendar, false, false, 0);
         container.show_all();
-        Ok(Self { container})//, calendar })
+        Ok(Self { container})
     }
     fn update(&mut self) -> anyhow::Result<()> {
         Ok(())

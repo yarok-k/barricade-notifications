@@ -6,7 +6,7 @@ use gtk::prelude::*;
 use gtk::{gdk, glib};
 
 use crate::lib::notification_server::Event;
-use crate::lib::widget::WidgetTrait;
+use barricade_sdk::widget_manage::widget::WidgetTrait;
 use crate::widgets::calendar::Calendar as CalendarWidget;
 use crate::widgets::notification_queue::NotificationManager;
 use crate::NotificationStore;

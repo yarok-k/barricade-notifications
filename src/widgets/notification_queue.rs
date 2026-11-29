@@ -8,8 +8,8 @@ use gtk::pango;
 use gtk::prelude::*;
 use gtk::{CssProvider, StyleContext};
 
-use crate::lib::notifications_client::NotificationClient;
-use crate::lib::widget::WidgetTrait;
+use barricade_sdk::system_connect::notifications_client::NotificationClient;
+use barricade_sdk::widget_manage::widget::WidgetTrait;
 
 pub struct PopupNotify {
     pub id: u32,

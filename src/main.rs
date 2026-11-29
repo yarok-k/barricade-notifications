@@ -12,7 +12,7 @@ use gtk::prelude::*;
 use gtk::{gdk, glib, Application, ApplicationWindow, CssProvider, StyleContext};
 
 use crate::lib::notification_server::{self, Event, Notification};
-use lib::parcer::{modified_time, Parser};
+use barricade_sdk::widget_manage::parcer::{modified_time, Parser};
 use ui::{ui_calendar::UiCalendar,ui_notification::UiNotification};
 
 
