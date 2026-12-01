@@ -42,7 +42,7 @@ impl UiNotification {
             for event in events.iter() {
                 match event {
                     Event::Notify(n) => {
-                        if Self::is_focused_monitor(&monitor.clone()){
+                        if Self::is_target_monitor(&monitor.clone()){
                             if spawned_ids.contains(&n.id) {
                                 continue;
                             }
@@ -103,5 +103,9 @@ impl UiNotification {
             && x < geom.x() + geom.width()
             && y >= geom.y()
             && y < geom.y() + geom.height()
+    }
+    fn is_target_monitor(monitor: &gtk::gdk::Monitor) -> bool {
+        // Например, привязка к модели ASUS VG27AQ1A из `niri msg outputs`
+        monitor.model().as_deref() == Some("VG27AQ1A")
     }
 }
