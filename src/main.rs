@@ -56,6 +56,7 @@ fn main() -> anyhow::Result<()> {
         AppType::DeadlessPopup,
         Layer::Overlay,
         Anchor::Top,
+        15,
     );
 
     barricade.run_deadless_popup(
