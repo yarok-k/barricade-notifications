@@ -316,8 +316,6 @@ dependencies = [
  "gtk-layer-shell",
  "ksni",
  "pollster",
- "serde",
- "serde_yaml",
  "stray",
  "zbus 6.5.0",
 ]

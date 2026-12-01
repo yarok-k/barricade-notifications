@@ -182,7 +182,7 @@ fn init_notification_windows(app: &Application, note: NotificationStore) {
     let display = gdk::Display::default().expect("Could not get default display");
 
     for i in 0..display.n_monitors() {
-        if let Some(monitor) = display.monitor(i) {
+        if let Some(monitor) = display.monitor(i){
             create_notification_window(app, &monitor, note.clone());
         }
     }
@@ -209,7 +209,7 @@ fn create_notification_window(
     gtk_layer_shell::set_margin(&win, gtk_layer_shell::Edge::Top, 10);
     gtk_layer_shell::set_anchor(&win, gtk_layer_shell::Edge::Top, true);
 
-    let _ui = UiNotification::new(&win, app, note);
+    let _ui = UiNotification::new(&win, app, note, monitor.clone());
     win.show_all();
 }
 
