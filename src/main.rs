@@ -83,9 +83,9 @@ fn main() -> anyhow::Result<()> {
         },
         // 4. UI интерактивного попапа по клику/команде (календарь/список уведомлений)
         |win, app, store| {
-                    ui::ui_calendar::UiCalendar::new(win, app, store)
-                        .map(|_| ())
-                        .map_err(|e| anyhow::anyhow!("{e}"))
-                },
+            ui::ui_calendar::UiCalendar::new(win, app, store)
+                .map(|_| ())
+                .map_err(|e| anyhow::anyhow!("{e}"))
+        },
     )
 }
