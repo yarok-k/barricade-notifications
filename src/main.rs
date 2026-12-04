@@ -76,8 +76,6 @@ fn main() -> anyhow::Result<()> {
 
             Ok(store)
         },
-        // 2. Разбор флагов командной строки
-        |args| lib::flags::parse(args),
         // 3. UI постоянных окон на мониторах (всплывающие тосты уведомлений)
         |win, app, monitor, _display_cfg, store| {
             let _ui = ui::ui_notification::UiNotification::new(win, app, store, monitor.clone());
