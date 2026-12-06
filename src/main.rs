@@ -13,10 +13,9 @@ use gtk::{gdk, glib, Application, ApplicationWindow, CssProvider, StyleContext};
 
 use crate::lib::notification_server::{self, Event, Notification};
 use barricade_sdk::widget_manage::parcer::{modified_time, Parser};
-use ui::{ui_calendar::UiCalendar,ui_notification::UiNotification};
 use barricade_sdk::window_manage::app::{Anchor, AppType, BarricadeApp};
 use gtk_layer_shell::Layer;
-
+use ui::{ui_calendar::UiCalendar, ui_notification::UiNotification};
 
 #[derive(Clone, Default)]
 pub struct NotificationStore {
@@ -48,8 +47,6 @@ impl NotificationStore {
     }
 }
 
-
-
 fn main() -> anyhow::Result<()> {
     let barricade = BarricadeApp::new(
         "ru.bst.Barricade.notifications",
@@ -77,8 +74,14 @@ fn main() -> anyhow::Result<()> {
             Ok(store)
         },
         // 3. UI постоянных окон на мониторах (всплывающие тосты уведомлений)
-        |win, app, monitor, _display_cfg, store| {
-            let _ui = ui::ui_notification::UiNotification::new(win, app, store, monitor.clone());
+        |win, app, monitor, display_cfg, store| {
+            let _ui = ui::ui_notification::UiNotification::new(
+                win,
+                app,
+                store,
+                monitor.clone(),
+                display_cfg.cloned(),
+            );
         },
         // 4. UI интерактивного попапа по клику/команде (календарь/список уведомлений)
         |win, app, store| {
